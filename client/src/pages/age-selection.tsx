@@ -38,8 +38,8 @@ export default function AgeSelection() {
             <div className="bg-white/80 group-hover:bg-white/20 p-4 rounded-2xl w-fit mx-auto mb-6 transition-all duration-300">
               <User className="text-primary-medium group-hover:text-white text-4xl transition-colors duration-300" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 group-hover:text-white transition-colors duration-300">Ages 8-13</h3>
-            <p className="text-gray-600 group-hover:text-white/90 transition-colors duration-300 leading-relaxed mb-4">
+            <h3 className="text-2xl font-bold mb-4 text-gray-800 group-hover:text-white transition-colors duration-300">Ages 8-13</h3>
+            <p className="text-gray-600 group-hover:text-gray-100 transition-colors duration-300 leading-relaxed mb-4">
               Elementary to middle school years - focusing on foundational learning and social development patterns
             </p>
             <div className="flex items-center justify-center text-sm text-primary-medium group-hover:text-white/80">

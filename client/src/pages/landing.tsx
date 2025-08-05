@@ -45,6 +45,7 @@ export default function Landing() {
                 </Button>
                 <Button 
                   variant="outline"
+                  onClick={() => setLocation("/about")}
                   className="w-full sm:w-auto border-2 border-primary-medium text-primary-medium hover:bg-primary-medium hover:text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300 backdrop-blur-sm bg-white/50"
                 >
                   <BookOpen className="mr-2 h-4 w-4" />
@@ -64,8 +65,8 @@ export default function Landing() {
               <div className="relative">
                 <div className="bg-white/80 backdrop-blur-sm p-4 rounded-3xl shadow-2xl">
                   <img 
-                    src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
-                    alt="Supportive mentor with young person in a bright, welcoming environment" 
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400" 
+                    alt="Warm counseling session with supportive therapist and family in a comfortable, welcoming environment" 
                     className="rounded-2xl w-full max-w-md" 
                   />
                 </div>

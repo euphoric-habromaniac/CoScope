@@ -48,8 +48,8 @@ export default function RoleSelection() {
                     <User className="text-primary-medium group-hover:text-white text-3xl transition-colors duration-300" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-bold text-xl mb-2 group-hover:text-white transition-colors duration-300">For Myself</h3>
-                    <p className="text-gray-600 group-hover:text-white/90 transition-colors duration-300">A completely private, anonymous self-assessment. Your responses stay with you.</p>
+                    <h3 className="font-bold text-xl mb-2 text-gray-800 group-hover:text-white transition-colors duration-300">For Myself</h3>
+                    <p className="text-gray-600 group-hover:text-gray-100 transition-colors duration-300">A completely private, anonymous self-assessment. Your responses stay with you.</p>
                     <div className="mt-3 flex items-center text-sm text-primary-medium group-hover:text-white/80">
                       <Shield className="w-4 h-4 mr-2" />
                       100% Anonymous • No data stored
