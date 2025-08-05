@@ -6,6 +6,15 @@ Sahayata is a comprehensive, confidential screening web application designed to 
 
 Preferred communication style: Simple, everyday language.
 
+# Recent Changes (January 2025)
+- ✅ Implemented proper Replit authentication with multiple OAuth providers (Google, GitHub, X, Email)
+- ✅ Replaced Firebase authentication with Replit Auth system
+- ✅ Added comprehensive questions from questions.txt file (40+ research-based assessment questions)
+- ✅ Fixed question filtering by age group (8-13) and user role (child/parent, student/teacher)
+- ✅ Set up PostgreSQL database with proper schema for users, sessions, assessments, and questions
+- ✅ Updated frontend to properly fetch and display questions with correct query parameters
+- ✅ Enhanced auth page to clearly indicate multiple sign-in options available
+
 # System Architecture
 
 ## Frontend Architecture

@@ -19,6 +19,17 @@ export default function Questionnaire() {
 
   const { data: questions, isLoading } = useQuery<Question[]>({
     queryKey: ["/api/questions", userRole, ageGroup],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (userRole) params.append('userRole', userRole);
+      if (ageGroup) params.append('ageGroup', ageGroup);
+      
+      const response = await fetch(`/api/questions?${params}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch questions');
+      }
+      return response.json();
+    }
   });
 
   const submitAssessment = useMutation({

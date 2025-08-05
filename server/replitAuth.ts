@@ -7,9 +7,8 @@ import memoize from "memoizee";
 import connectPg from "connect-pg-simple";
 import { storage } from "./storage";
 
-if (!process.env.REPLIT_DOMAINS) {
-  throw new Error("Environment variable REPLIT_DOMAINS not provided");
-}
+// Use localhost for development
+const domains = process.env.REPLIT_DOMAINS || "localhost:5000";
 
 const getOidcConfig = memoize(
   async () => {
@@ -81,13 +80,13 @@ export async function setupAuth(app: Express) {
     verified(null, user);
   };
 
-  for (const domain of process.env.REPLIT_DOMAINS!.split(",")) {
+  for (const domain of domains.split(",")) {
     const strategy = new Strategy(
       {
         name: `replitauth:${domain}`,
         config,
         scope: "openid email profile offline_access",
-        callbackURL: `https://${domain}/api/callback`,
+        callbackURL: `http://${domain}/api/callback`,
       },
       verify,
     );
@@ -130,7 +129,7 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
     return res.status(401).json({ message: "Unauthorized" });
   }
 
-  const now = Math.floor(Date.now() / 1000);
+  const now = Math.floor(Date.now() / 1000);  
   if (now <= user.expires_at) {
     return next();
   }
@@ -147,7 +146,37 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
     updateUserSession(user, tokenResponse);
     return next();
   } catch (error) {
+    console.error('Token refresh failed:', error);
     res.status(401).json({ message: "Unauthorized" });
     return;
+  }
+};
+
+// Optional authentication middleware - doesn't block if not authenticated
+export const optionalAuth: RequestHandler = async (req, res, next) => {
+  if (!req.isAuthenticated()) {
+    return next();
+  }
+  
+  const user = req.user as any;
+  const now = Math.floor(Date.now() / 1000);
+  
+  if (now <= user.expires_at) {
+    return next();
+  }
+
+  const refreshToken = user.refresh_token;
+  if (!refreshToken) {
+    return next();
+  }
+
+  try {
+    const config = await getOidcConfig();
+    const tokenResponse = await client.refreshTokenGrant(config, refreshToken);
+    updateUserSession(user, tokenResponse);
+    return next();
+  } catch (error) {
+    console.error('Optional token refresh failed:', error);
+    return next();
   }
 };
