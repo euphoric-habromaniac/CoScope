@@ -3,7 +3,8 @@ import { useLocation } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Key, Lock } from "lucide-react";
-import { signInWithGoogle, handleRedirect, auth } from "@/lib/firebase";
+import { signInWithGoogle, handleRedirect } from "@/lib/auth";
+import { auth } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 
 export default function Auth() {
@@ -11,12 +12,12 @@ export default function Auth() {
 
   useEffect(() => {
     // Handle redirect result
-    handleRedirect().then((result) => {
+    handleRedirect().then((result: any) => {
       if (result?.user) {
         // User signed in successfully
         setLocation("/age-selection");
       }
-    }).catch((error) => {
+    }).catch((error: any) => {
       console.error("Sign-in error:", error);
     });
 
@@ -30,8 +31,12 @@ export default function Auth() {
     return () => unsubscribe();
   }, [setLocation]);
 
-  const handleSignIn = () => {
-    signInWithGoogle();
+  const handleSignIn = async () => {
+    try {
+      await signInWithGoogle();
+    } catch (error) {
+      console.error("Sign-in error:", error);
+    }
   };
 
   const handleSkip = () => {
