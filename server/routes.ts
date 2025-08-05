@@ -1,10 +1,25 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertAssessmentSchema } from "@shared/schema";
 import type { QuestionResponse, AssessmentResults, CategoryResult } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup Replit authentication
+  await setupAuth(app);
+  
+  // Auth route to get current user
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
   
   // Get questions for questionnaire
   app.get("/api/questions", async (req, res) => {
@@ -54,23 +69,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Create or get user (for Firebase authentication)
-  app.post("/api/users", async (req, res) => {
+  // Protected route to get user assessments
+  app.get("/api/user/assessments", isAuthenticated, async (req: any, res) => {
     try {
-      const { email, name, firebaseUid } = req.body;
-      
-      // Check if user already exists
-      let user = await storage.getUserByFirebaseUid(firebaseUid);
-      
-      if (!user) {
-        // Create new user
-        user = await storage.createUser({ email, name, firebaseUid });
-      }
-      
-      res.json(user);
+      const userId = req.user.claims.sub;
+      const assessments = await storage.getUserAssessments(userId);
+      res.json(assessments);
     } catch (error) {
-      console.error("Error creating/getting user:", error);
-      res.status(500).json({ error: "Failed to handle user" });
+      console.error("Error fetching user assessments:", error);
+      res.status(500).json({ error: "Failed to fetch assessments" });
     }
   });
 

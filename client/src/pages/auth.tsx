@@ -8,9 +8,8 @@ export default function Auth() {
   const [, setLocation] = useLocation();
 
   const handleSignIn = () => {
-    // Replit authentication - redirect to Replit's OAuth
-    const replitAuthUrl = `https://replit.com/auth/replit?redirect_uri=${encodeURIComponent(window.location.origin + '/age-selection')}`;
-    window.location.href = replitAuthUrl;
+    // Use the proper Replit authentication flow
+    window.location.href = '/api/login';
   };
 
   const handleSkip = () => {
@@ -33,7 +32,7 @@ export default function Auth() {
                 <Key className="text-white text-4xl" />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-primary-dark mb-4">Keep Your Journey Safe</h2>
-              <p className="text-gray-600 text-lg leading-relaxed">Would you like to sign in to save and track your progress over time? This helps us support your family's ongoing journey.</p>
+              <p className="text-gray-600 text-lg leading-relaxed">Would you like to sign in to save and track your progress over time? This helps us support your family's ongoing journey. You can sign in with Google, GitHub, X (Twitter), or email.</p>
             </div>
             
             <div className="space-y-6">
@@ -45,7 +44,7 @@ export default function Auth() {
                   <svg className="mr-3 h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                   </svg>
-                  <span className="text-lg">Sign In with Replit</span>
+                  <span className="text-lg">Sign In (Google, GitHub, X, Email)</span>
                 </div>
               </Button>
               
