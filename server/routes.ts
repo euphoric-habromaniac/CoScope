@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertAssessmentSchema } from "@shared/schema";
+// import { insertAssessmentSchema } from "@shared/schema";
 import type { QuestionResponse, AssessmentResults, CategoryResult } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -38,22 +38,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Submit assessment and get results
   app.post("/api/assessments", async (req, res) => {
+    const { userRole, ageGroup, responses } = req.body;
+    
     try {
-      const validatedData = insertAssessmentSchema.parse(req.body);
-      
       // Calculate results based on responses
-      const results = await calculateAssessmentResults(validatedData.responses as Record<string, string>);
-      
-      // Create assessment with results
-      const assessment = await storage.createAssessment({
-        ...validatedData,
-        results: results as any
-      });
-
+      const results = await calculateAssessmentResults(responses || {});
       res.json(results);
     } catch (error) {
-      console.error("Error creating assessment:", error);
-      res.status(500).json({ error: "Failed to create assessment" });
+      console.error("Assessment calculation error:", error);
+      res.status(500).json({ error: "Failed to calculate assessment results" });
     }
   });
 
